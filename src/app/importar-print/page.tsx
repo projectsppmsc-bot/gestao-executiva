@@ -105,6 +105,14 @@ export default function ImportarPrintPage() {
 
   function interpretarLancamentos() {
     const parsed = parseOcrText(rawText, ano);
+    if (parsed.length === 0) {
+      setError(
+        "Não foi possível identificar nenhum lançamento no texto. Verifique se cada linha tem um valor no formato R$ 0,00 e se há uma data (dd/mm) na mesma linha ou em uma linha própria acima."
+      );
+      setDrafts([]);
+      return;
+    }
+    setError(null);
     const novosDrafts: DraftRow[] = parsed.map((p) => ({
       localId: crypto.randomUUID(),
       data_compra: p.data_compra,
